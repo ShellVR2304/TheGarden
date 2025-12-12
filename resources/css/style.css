@@ -1,0 +1,252 @@
+/* ============================================================
+   THE GARDEN – STYLE.CSS (SIDEBAR PEQUEÑO + EFECTO EXPANDIBLE)
+   ============================================================ */
+
+/* ----------------------------- */
+/* VARIABLES                     */
+/* ----------------------------- */
+:root {
+    --verde-limon: #c4f000;
+    --naranja: #ff7b00;
+    --negro: #000000;
+    --blanco: #ffffff;
+    --gris: #444444;
+    --oscuro: #0e0e0ec1;
+    --oscuro2: rgba(0,0,0,0.70);
+}
+
+/* ----------------------------- */
+/* RESETEO                       */
+/* ----------------------------- */
+* { box-sizing: border-box; }
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: url('../img/fondo.jpg') center/cover fixed no-repeat;
+    color: #fff;
+    overflow-x: hidden;
+}
+
+/* ----------------------------- */
+/* LAYOUT GENERAL                */
+/* ----------------------------- */
+.layout-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ============================= */
+/*     SIDEBAR CONTRAÍBLE        */
+/* ============================= */
+
+.sidebar {
+    width: 70px; /* PEQUEÑO POR DEFECTO */
+    background: var(--oscuro2);
+    backdrop-filter: blur(6px);
+    padding: 20px 10px;
+    transition: width 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.sidebar:hover {
+    width: 240px; /* SE EXPANDE */
+}
+
+/* LOGO */
+.sidebar-header {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--verde-limon);
+    margin-bottom: 20px;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+/* ICONOS + TEXTO */
+.nav-item {
+    margin-bottom: 15px;
+    overflow: hidden;
+}
+
+/* BOTÓN PRINCIPAL */
+.nav-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 15px;
+    padding: 10px 6px;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.nav-btn i {
+    font-size: 18px;
+    color: var(--verde-limon);
+}
+
+.nav-btn:hover {
+    color: var(--verde-limon);
+}
+
+/* SUBMENÚ */
+.nav-submenu {
+    margin-left: 32px;
+    margin-top: 5px;
+}
+
+.nav-submenu a {
+    display: block;
+    padding: 6px 0;
+    color: #ccc;
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.nav-submenu a:hover {
+    color: var(--verde-limon);
+}
+
+/* BOTÓN LOGOUT */
+.logout-btn {
+    position: absolute;
+    bottom: 20px;
+    left: 10px;
+    width: calc(100% - 20px);
+    padding: 10px;
+    border-radius: 8px;
+    background: var(--naranja);
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+}
+
+.logout-btn i {
+    color: #fff;
+}
+
+.sidebar:hover .logout-btn {
+    justify-content: flex-start;
+    padding-left: 20px;
+}
+
+/* ============================= */
+/* PANEL PRINCIPAL               */
+/* ============================= */
+.main-panel {
+    flex: 1;
+    padding: 20px;
+}
+
+.topbar {
+    background: rgba(0, 0, 0, 0.45);
+    padding: 14px 20px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar-user {
+    font-weight: 600;
+}
+
+/* ============================= */
+/* CONTENIDO GENERAL             */
+/* ============================= */
+.main-content {
+    margin-top: 15px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.50);
+    border-radius: 12px;
+}
+
+/* ============================= */
+/* CARDS                         */
+/* ============================= */
+.card-translucent {
+    background: rgba(0,0,0,0.55);
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+}
+
+/* ============================= */
+/* TABLAS                        */
+/* ============================= */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.table th {
+    background: rgba(255,255,255,0.12);
+    padding: 12px 10px;
+}
+
+.table td {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+/* ============================= */
+/* SELECT2                       */
+/* ============================= */
+.select2-container .select2-selection--multiple {
+    background: #fff !important;
+    min-height: 45px;
+    border-radius: 8px;
+    border: 1px solid #ccc !important;
+}
+
+.select2-selection__choice {
+    background: #ddd !important;
+    color: #000 !important;
+}
+
+/* ============================= */
+/* RESPONSIVE                    */
+/* ============================= */
+
+@media (max-width: 900px) {
+    .sidebar {
+        width: 70px !important;
+        position: fixed;
+        height: 100vh;
+        z-index: 999;
+    }
+
+    .sidebar:hover {
+        width: 200px !important;
+    }
+
+    .main-panel {
+        margin-left: 70px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        width: 60px !important;
+    }
+
+    .main-panel {
+        margin-left: 60px;
+    }
+
+    .nav-btn {
+        font-size: 13px;
+    }
+}
+
