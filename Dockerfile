@@ -1,7 +1,17 @@
 FROM php:8.2-apache
 
-# Instalar extensiones necesarias para Laravel
-RUN docker-php-ext-install pdo pdo_mysql
+# Instalar dependencias del sistema necesarias para GD
+RUN apt-get update && apt-get install -y \
+    libpng-dev \
+    libjpeg-dev \
+    libfreetype6-dev \
+    zip \
+    unzip \
+    git \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install gd pdo pdo_mysql \
+    && apt-get clean \
+    && rm -rf /var/lib/apt/lists/*
 
 # Habilitar mod_rewrite
 RUN a2enmod rewrite
@@ -19,7 +29,7 @@ WORKDIR /var/www/html
 # Instalar Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Instalar dependencias
+# Instalar dependencias de Laravel
 RUN composer install --no-dev --optimize-autoloader
 
 # Exponer puerto 80
