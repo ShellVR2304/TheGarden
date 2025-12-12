@@ -1,3 +1,4 @@
+# Usar la imagen oficial de PHP con Apache
 FROM php:8.2-apache
 
 # Instalar dependencias del sistema necesarias para GD y MySQL
@@ -19,21 +20,21 @@ RUN a2enmod rewrite
 # Cambiar DocumentRoot de Apache a /public (Laravel)
 RUN sed -i 's|/var/www/html|/var/www/html/public|g' /etc/apache2/sites-available/000-default.conf
 
-# Copiar proyecto
+# Copiar el proyecto en el contenedor
 COPY . /var/www/html
 
-# Permisos
+# Establecer permisos correctos
 RUN chown -R www-data:www-data /var/www/html \
     && chmod -R 755 /var/www/html
 
-# Directorio de trabajo
+# Establecer el directorio de trabajo
 WORKDIR /var/www/html
 
-# Instalar Composer
+# Instalar Composer desde la imagen oficial de Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
-# Instalar dependencias de Laravel
+# Instalar las dependencias de Laravel sin las dependencias de desarrollo y optimizar el autoload
 RUN composer install --no-dev --optimize-autoloader
 
-# Exponer puerto 80
+# Exponer el puerto 80 para acceder a la aplicación
 EXPOSE 80
